@@ -66,18 +66,6 @@
           <SignalUID value="6738"/>
           <SignalUID value="3067"/>
           <SignalUID value="9375"/>
-          <SignalUID value="5516"/>
-          <SignalUID value="6659"/>
-          <SignalUID value="10624"/>
-          <SignalUID value="6075"/>
-          <SignalUID value="9049"/>
-          <SignalUID value="2848"/>
-          <SignalUID value="8454"/>
-          <SignalUID value="10561"/>
-          <SignalUID value="332"/>
-          <SignalUID value="4902"/>
-          <SignalUID value="2736"/>
-          <SignalUID value="4069"/>
         </Generic>
       </Probes>
     </VI>
@@ -97,18 +85,6 @@
           <SignalUID value="4791"/>
           <SignalUID value="5385"/>
           <SignalUID value="5916"/>
-          <SignalUID value="5400"/>
-          <SignalUID value="3921"/>
-          <SignalUID value="8028"/>
-          <SignalUID value="918"/>
-          <SignalUID value="5811"/>
-          <SignalUID value="6374"/>
-          <SignalUID value="3762"/>
-          <SignalUID value="2252"/>
-          <SignalUID value="6509"/>
-          <SignalUID value="5158"/>
-          <SignalUID value="4373"/>
-          <SignalUID value="5667"/>
         </Generic>
       </Probes>
     </VI>

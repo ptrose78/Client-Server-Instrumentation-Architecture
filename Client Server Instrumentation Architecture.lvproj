@@ -109,6 +109,7 @@
 			<Item Name="Check Loop Error.vi" Type="VI" URL="../support/Check Loop Error.vi"/>
 			<Item Name="Error Handler - Event Handling Loop.vi" Type="VI" URL="../support/Error Handler - Event Handling Loop.vi"/>
 			<Item Name="Error Handler - Message Handling Loop.vi" Type="VI" URL="../support/Error Handler - Message Handling Loop.vi"/>
+			<Item Name="Error Handler -TCP Write and Read Handling Loops.vi" Type="VI" URL="../support/Error Handler -TCP Write and Read Handling Loops.vi"/>
 		</Item>
 		<Item Name="Type Definitions" Type="Folder">
 			<Item Name="Enums" Type="Folder">
@@ -118,8 +119,10 @@
 			</Item>
 			<Item Name="UI Data.ctl" Type="VI" URL="../controls/UI Data.ctl"/>
 		</Item>
-		<Item Name="Error Handler -TCP Write and Read Handling Loops.vi" Type="VI" URL="../support/Error Handler -TCP Write and Read Handling Loops.vi"/>
+		<Item Name="JSON Cluster.ctl" Type="VI" URL="../controls/JSON Cluster.ctl"/>
 		<Item Name="Main.vi" Type="VI" URL="../Main.vi"/>
+		<Item Name="Measurements Array.ctl" Type="VI" URL="../controls/Measurements Array.ctl"/>
+		<Item Name="Simulate JSON Data.vi" Type="VI" URL="../support/Acquistion/Simulate JSON Data.vi"/>
 		<Item Name="Dependencies" Type="Dependencies"/>
 		<Item Name="Build Specifications" Type="Build">
 			<Item Name="Main Application" Type="EXE">
