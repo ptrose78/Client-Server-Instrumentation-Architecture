@@ -85,9 +85,25 @@
 		</Item>
 		<Item Name="Support VIs" Type="Folder">
 			<Property Name="NI.SortType" Type="Int">3</Property>
-			<Item Name="Network" Type="Folder">
-				<Item Name="Send Measurement.vi" Type="VI" URL="../support/Network/Send Measurement.vi"/>
+			<Item Name="Acquisition" Type="Folder">
+				<Item Name="Acquire Data.vi" Type="VI" URL="../support/Acquistion/Acquire Data.vi"/>
 			</Item>
+			<Item Name="Network" Type="Folder">
+				<Item Name="Build TCP Message.vi" Type="VI" URL="../support/Network/Build TCP Message.vi"/>
+				<Item Name="Connected Logic.vi" Type="VI" URL="../support/Network/Connected Logic.vi"/>
+				<Item Name="Read Exact Bytes.vi" Type="VI" URL="../support/Network/Read Exact Bytes.vi"/>
+				<Item Name="Read TCP Message.vi" Type="VI" URL="../support/Network/Read TCP Message.vi"/>
+				<Item Name="Send Measurement.vi" Type="VI" URL="../support/Network/Send Measurement.vi"/>
+				<Item Name="TCP Connection Handler.vi" Type="VI" URL="../support/Network/TCP Connection Handler.vi"/>
+			</Item>
+			<Item Name="Timer" Type="Folder">
+				<Item Name="Client Heartbeat Scheduler.vi" Type="VI" URL="../support/Timer/Client Heartbeat Scheduler.vi"/>
+				<Item Name="Client Heartbeat Watchdog.vi" Type="VI" URL="../support/Timer/Client Heartbeat Watchdog.vi"/>
+				<Item Name="Timer.vi" Type="VI" URL="../support/Timer/Timer.vi"/>
+				<Item Name="Timer Done Logicvi.vi" Type="VI" URL="../support/Timer/Timer Done Logicvi.vi"/>
+				<Item Name="Timer Server.vi" Type="VI" URL="../support/Timer/Timer Server.vi"/>
+			</Item>
+			<Item Name="Logic" Type="Folder"/>
 			<Item Name="Message Queue.lvlib" Type="Library" URL="../support/Message Queue/Message Queue.lvlib"/>
 			<Item Name="User Event - Stop.lvlib" Type="Library" URL="../support/User Event - Stop/User Event - Stop.lvlib"/>
 			<Item Name="Check Loop Error.vi" Type="VI" URL="../support/Check Loop Error.vi"/>
@@ -97,9 +113,12 @@
 		<Item Name="Type Definitions" Type="Folder">
 			<Item Name="Enums" Type="Folder">
 				<Item Name="Real or Simulation Mode.ctl" Type="VI" URL="../controls/Enums/Real or Simulation Mode.ctl"/>
+				<Item Name="TCP Operations.ctl" Type="VI" URL="../controls/Enums/TCP Operations.ctl"/>
+				<Item Name="Timer Status.ctl" Type="VI" URL="../controls/Enums/Timer Status.ctl"/>
 			</Item>
 			<Item Name="UI Data.ctl" Type="VI" URL="../controls/UI Data.ctl"/>
 		</Item>
+		<Item Name="Error Handler -TCP Write and Read Handling Loops.vi" Type="VI" URL="../support/Error Handler -TCP Write and Read Handling Loops.vi"/>
 		<Item Name="Main.vi" Type="VI" URL="../Main.vi"/>
 		<Item Name="Dependencies" Type="Dependencies"/>
 		<Item Name="Build Specifications" Type="Build">
