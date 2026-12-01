@@ -89,6 +89,7 @@
 				<Item Name="Acquire Data.vi" Type="VI" URL="../support/Acquistion/Acquire Data.vi"/>
 			</Item>
 			<Item Name="Network" Type="Folder">
+				<Item Name="Build JSON Message.vi" Type="VI" URL="../support/Acquistion/Build JSON Message.vi"/>
 				<Item Name="Build TCP Message.vi" Type="VI" URL="../support/Network/Build TCP Message.vi"/>
 				<Item Name="Connected Logic.vi" Type="VI" URL="../support/Network/Connected Logic.vi"/>
 				<Item Name="Read Exact Bytes.vi" Type="VI" URL="../support/Network/Read Exact Bytes.vi"/>
@@ -121,7 +122,6 @@
 			<Item Name="Measurements Array.ctl" Type="VI" URL="../controls/Measurements Array.ctl"/>
 			<Item Name="UI Data.ctl" Type="VI" URL="../controls/UI Data.ctl"/>
 		</Item>
-		<Item Name="Build JSON Message.vi" Type="VI" URL="../support/Acquistion/Build JSON Message.vi"/>
 		<Item Name="Client.vi" Type="VI" URL="../Client.vi"/>
 		<Item Name="Dependencies" Type="Dependencies"/>
 		<Item Name="Build Specifications" Type="Build">
