@@ -117,12 +117,12 @@
 				<Item Name="TCP Operations.ctl" Type="VI" URL="../controls/Enums/TCP Operations.ctl"/>
 				<Item Name="Timer Status.ctl" Type="VI" URL="../controls/Enums/Timer Status.ctl"/>
 			</Item>
+			<Item Name="JSON Cluster.ctl" Type="VI" URL="../controls/JSON Cluster.ctl"/>
+			<Item Name="Measurements Array.ctl" Type="VI" URL="../controls/Measurements Array.ctl"/>
 			<Item Name="UI Data.ctl" Type="VI" URL="../controls/UI Data.ctl"/>
 		</Item>
-		<Item Name="JSON Cluster.ctl" Type="VI" URL="../controls/JSON Cluster.ctl"/>
-		<Item Name="Main.vi" Type="VI" URL="../Main.vi"/>
-		<Item Name="Measurements Array.ctl" Type="VI" URL="../controls/Measurements Array.ctl"/>
-		<Item Name="Simulate JSON Data.vi" Type="VI" URL="../support/Acquistion/Simulate JSON Data.vi"/>
+		<Item Name="Build JSON Message.vi" Type="VI" URL="../support/Acquistion/Build JSON Message.vi"/>
+		<Item Name="Client.vi" Type="VI" URL="../Client.vi"/>
 		<Item Name="Dependencies" Type="Dependencies"/>
 		<Item Name="Build Specifications" Type="Build">
 			<Item Name="Main Application" Type="EXE">
@@ -150,7 +150,7 @@
 				<Property Name="Source[0].itemID" Type="Str">{E7BFF366-DAB8-43B4-AA23-0662F14B8EC9}</Property>
 				<Property Name="Source[0].type" Type="Str">Container</Property>
 				<Property Name="Source[1].destinationIndex" Type="Int">0</Property>
-				<Property Name="Source[1].itemID" Type="Ref">/My Computer/Main.vi</Property>
+				<Property Name="Source[1].itemID" Type="Ref">/My Computer/Client.vi</Property>
 				<Property Name="Source[1].sourceInclusion" Type="Str">TopLevel</Property>
 				<Property Name="Source[1].type" Type="Str">VI</Property>
 				<Property Name="SourceCount" Type="Int">2</Property>

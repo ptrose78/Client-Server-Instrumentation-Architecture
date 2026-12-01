@@ -47,7 +47,6 @@
           <SignalUID value="3072"/>
           <SignalUID value="4466"/>
           <SignalUID value="5745"/>
-          <SignalUID value="8505"/>
           <SignalUID value="8575"/>
           <SignalUID value="8467"/>
           <SignalUID value="6923"/>
@@ -66,10 +65,47 @@
           <SignalUID value="6738"/>
           <SignalUID value="3067"/>
           <SignalUID value="9375"/>
+          <SignalUID value="6558"/>
+          <SignalUID value="7211"/>
+          <SignalUID value="10277"/>
+          <SignalUID value="9632"/>
+          <SignalUID value="8454"/>
+          <SignalUID value="3731"/>
+          <SignalUID value="10785"/>
+          <SignalUID value="10770"/>
         </Generic>
       </Probes>
     </VI>
-    <VI name="Main.vi">
+    <VI name="Build JSON Message.vi">
+      <Breakpoints>
+        <NodeIndexes>
+        </NodeIndexes>
+        <SignalIndexes>
+        </SignalIndexes>
+      </Breakpoints>
+      <Probes>
+        <Generic>
+          <SignalUID value="1639"/>
+        </Generic>
+      </Probes>
+    </VI>
+    <VI name="Build TCP Message.vi">
+      <Breakpoints>
+        <NodeIndexes>
+        </NodeIndexes>
+        <SignalIndexes>
+        </SignalIndexes>
+      </Breakpoints>
+      <Probes>
+        <Generic>
+          <SignalUID value="572"/>
+          <SignalUID value="1335"/>
+          <SignalUID value="1350"/>
+          <SignalUID value="277"/>
+        </Generic>
+      </Probes>
+    </VI>
+    <VI name="Client.vi">
       <Breakpoints>
         <NodeIndexes>
         </NodeIndexes>
@@ -85,6 +121,21 @@
           <SignalUID value="4791"/>
           <SignalUID value="5385"/>
           <SignalUID value="5916"/>
+          <SignalUID value="8028"/>
+          <SignalUID value="5811"/>
+          <SignalUID value="5706"/>
+          <SignalUID value="5107"/>
+          <SignalUID value="5113"/>
+          <SignalUID value="1705"/>
+          <SignalUID value="2252"/>
+          <SignalUID value="2704"/>
+          <SignalUID value="2294"/>
+          <SignalUID value="3762"/>
+          <SignalUID value="5158"/>
+          <SignalUID value="2966"/>
+          <SignalUID value="4373"/>
+          <SignalUID value="3838"/>
+          <SignalUID value="5667"/>
         </Generic>
       </Probes>
     </VI>
@@ -136,6 +187,10 @@
       </Breakpoints>
       <Probes>
         <Generic>
+          <SignalUID value="1300"/>
+          <SignalUID value="270"/>
+          <SignalUID value="1024"/>
+          <SignalUID value="1835"/>
         </Generic>
       </Probes>
     </VI>
@@ -168,6 +223,9 @@
           <SignalUID value="2113"/>
           <SignalUID value="1353"/>
           <SignalUID value="719"/>
+          <SignalUID value="2357"/>
+          <SignalUID value="2360"/>
+          <SignalUID value="479"/>
         </Generic>
       </Probes>
     </VI>
@@ -273,6 +331,7 @@
       </Breakpoints>
       <Probes>
         <Generic>
+          <SignalUID value="1097"/>
         </Generic>
       </Probes>
     </VI>
