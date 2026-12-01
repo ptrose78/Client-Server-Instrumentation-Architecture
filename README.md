@@ -23,7 +23,7 @@ This project explores a reusable approach to instrument integration. Each instru
 
 The initial example consists of an Agilent 34401A instrument-server application and a separate `Client.vi`. The server front panel provides instrument configuration, acquisition controls, connection status, and a local measurement graph. The client front panel displays measurements received from the server.
 
-The supplied UI screenshots show the server in Simulation mode. They demonstrate the application layout and data flow, not verification of every displayed measurement function against physical hardware.
+The Client.vi and Agilent 34401 Server.vi demonstrate the application layout and data flow, not verification of every displayed measurement function against physical hardware.
 
 [↑ Back to Table of Contents](#table-of-contents)
 
@@ -45,9 +45,9 @@ The supplied UI screenshots show the server in Simulation mode. They demonstrate
 The current proof of concept uses an Agilent 34401A server and a separate client application.
 
 1. **Launch the instrument server.** Open and run `Agilent 34401 Server.vi`. The server initializes its communication endpoint and waits for a client connection.
-2. **Choose the operating mode.** Select **Simulation** to exercise the application without a connected instrument. For hardware operation, select the appropriate mode and choose the instrument's VISA resource.
-3. **Configure the measurement.** Select the measurement function and set the acquisition parameters available on the server front panel, such as trigger count, samples per trigger, range, slope, and trigger delay.
-4. **Launch the client.** Run `Client.vi`. The client initiates the connection to the server. Confirm that the server indicates **Connected** and that the client begins displaying received measurements.
+2. **Choose the operating mode.** Select **Simulation** mode to exercise the application without a connected instrument. For hardware operation, select the **Real** mode and choose the instrument's VISA resource.
+3. **Configure the measurement.** If using **Real** mode, select the measurement function and set the acquisition parameters available on the server front panel, such as trigger count, samples per trigger, range, slope, and trigger delay.
+4. **Launch the client.** Run `Client.vi`. The client initiates the connection to the server. Confirm that the server indicates **Connected**.
 5. **Start acquisition.** Click **Acquire** on the server front panel. The server acquires or simulates the measurements, displays them locally, and sends measurement messages to the client for display.
 6. **Exit the applications.** Stop or exit the client and server using their front-panel controls when finished.
 
@@ -270,7 +270,7 @@ The project demonstrates or is being developed around:
 * JSON message parsing and routing.
 * Heartbeat-based connection monitoring and connection lifecycle handling.
 
-This is a proof of concept, not a production-ready enterprise data-preservation system. Central database persistence, network-share delivery, enterprise backup integration, authentication/authorization, audit trails, formal validation, and regulated-record controls are not represented as completed capabilities.
+This is a proof of concept, not a production-ready enterprise data-preservation system. Central database persistence, enterprise backup integration, authentication/authorization, audit trails, formal validation, and regulated-record controls are not represented as completed capabilities.
 
 [↑ Back to Table of Contents](#table-of-contents)
 
@@ -282,7 +282,7 @@ This is a proof of concept, not a production-ready enterprise data-preservation 
 4. **Data preservation:** transfer original instrument-generated files where available, preserve source timestamps and metadata, and deliver files to approved centralized storage.
 5. **Operational monitoring:** add structured logs, error history, connection-health reporting, and notifications for failed acquisition or transfer.
 6. **Multi-instrument management:** manage multiple independent server connections through the central client.
-7. **Deployment and security:** define configuration management, network security, access controls, retention, backup, and operational support requirements.
+7. **Deployment and security:** define configuration management, network security, access controls, backup, and operational support requirements.
 
 These are potential next steps, not claims that the current proof of concept already implements them.
 
