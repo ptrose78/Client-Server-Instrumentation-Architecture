@@ -166,7 +166,7 @@
         </Generic>
       </Probes>
     </VI>
-    <VI name="Read Exact Bytes.vi">
+    <VI name="Modbus - driver.vi">
       <Breakpoints>
         <NodeIndexes>
         </NodeIndexes>
@@ -175,6 +175,24 @@
       </Breakpoints>
       <Probes>
         <Generic>
+          <SignalUID value="2037"/>
+          <SignalUID value="2455"/>
+        </Generic>
+      </Probes>
+    </VI>
+    <VI name="Modbus Server.vi">
+      <Breakpoints>
+        <NodeIndexes>
+        </NodeIndexes>
+        <SignalIndexes>
+        </SignalIndexes>
+      </Breakpoints>
+      <Probes>
+        <Generic>
+          <SignalUID value="2351"/>
+          <SignalUID value="2336"/>
+          <SignalUID value="2339"/>
+          <SignalUID value="2524"/>
         </Generic>
       </Probes>
     </VI>
@@ -280,30 +298,6 @@
           <SignalUID value="1353"/>
           <SignalUID value="1546"/>
           <SignalUID value="1496"/>
-        </Generic>
-      </Probes>
-    </VI>
-    <VI name="TCP Connection Handler.vi:3320005">
-      <Breakpoints>
-        <NodeIndexes>
-        </NodeIndexes>
-        <SignalIndexes>
-        </SignalIndexes>
-      </Breakpoints>
-      <Probes>
-        <Generic>
-        </Generic>
-      </Probes>
-    </VI>
-    <VI name="TCP Connection Handler.vi:3320007">
-      <Breakpoints>
-        <NodeIndexes>
-        </NodeIndexes>
-        <SignalIndexes>
-        </SignalIndexes>
-      </Breakpoints>
-      <Probes>
-        <Generic>
         </Generic>
       </Probes>
     </VI>

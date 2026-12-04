@@ -13,6 +13,7 @@
 		<Property Name="IOScan.Priority" Type="UInt">9</Property>
 		<Property Name="IOScan.ReportModeConflict" Type="Bool">true</Property>
 		<Property Name="IOScan.StartEngineOnDeploy" Type="Bool">false</Property>
+		<Property Name="NI.SortType" Type="Int">3</Property>
 		<Property Name="server.app.propertiesEnabled" Type="Bool">true</Property>
 		<Property Name="server.control.propertiesEnabled" Type="Bool">true</Property>
 		<Property Name="server.tcp.enabled" Type="Bool">false</Property>
@@ -22,14 +23,29 @@
 		<Property Name="server.vi.callsEnabled" Type="Bool">true</Property>
 		<Property Name="server.vi.propertiesEnabled" Type="Bool">true</Property>
 		<Property Name="specify.custom.address" Type="Bool">false</Property>
-		<Item Name="examples" Type="Folder">
+		<Item Name="Examples" Type="Folder">
 			<Item Name="Simple TCP - Client.vi" Type="VI" URL="../examples/Simple TCP - Client.vi"/>
 			<Item Name="Simple TCP - Server.vi" Type="VI" URL="../examples/Simple TCP - Server.vi"/>
 			<Item Name="Simple TCP.aliases" Type="Document" URL="../examples/Simple TCP.aliases"/>
 			<Item Name="Simple TCP.lvlps" Type="Document" URL="../examples/Simple TCP.lvlps"/>
 			<Item Name="Simple TCP.lvproj" Type="Document" URL="../examples/Simple TCP.lvproj"/>
 		</Item>
-		<Item Name="instrumentation drivers" Type="Folder">
+		<Item Name="Client" Type="Folder">
+			<Item Name="Client.vi" Type="VI" URL="../Client/Client.vi"/>
+		</Item>
+		<Item Name="Instrument Servers" Type="Folder">
+			<Item Name="Agilent 34401" Type="Folder">
+				<Item Name="controls" Type="Folder">
+					<Item Name="Agilent Settings Cluster.ctl" Type="VI" URL="../Instrument Servers/Agilent 34401/controls/Agilent Settings Cluster.ctl"/>
+				</Item>
+				<Item Name="Agilent 34401 Server.vi" Type="VI" URL="../Instrument Servers/Agilent 34401/Agilent 34401 Server.vi"/>
+			</Item>
+			<Item Name="Common" Type="Folder"/>
+			<Item Name="Modbus" Type="Folder">
+				<Item Name="Modbus Server.vi" Type="VI" URL="../Instrument Servers/Modbus/Modbus Server.vi"/>
+			</Item>
+		</Item>
+		<Item Name="Instrumentation Drivers" Type="Folder">
 			<Item Name="Agilent" Type="Folder">
 				<Item Name="Examples" Type="Folder">
 					<Item Name="Agilent 34401 Acquire and Chart - External Triggered.vi" Type="VI" URL="../instrumentation drivers/Agilent/Examples/Agilent 34401 Acquire and Chart - External Triggered.vi"/>
@@ -46,6 +62,53 @@
 					<Item Name="Utility" Type="Folder"/>
 				</Item>
 				<Item Name="Agilent 34401.lvlib" Type="Library" URL="../instrumentation drivers/Agilent/Agilent 34401.lvlib"/>
+			</Item>
+			<Item Name="Modbus" Type="Folder">
+				<Item Name="Modbus - driver.vi" Type="VI" URL="../Instrumentation Drivers/Modbus/Modbus - driver.vi"/>
+			</Item>
+		</Item>
+		<Item Name="Shared" Type="Folder">
+			<Property Name="NI.SortType" Type="Int">3</Property>
+			<Item Name="Acquisition" Type="Folder">
+				<Item Name="Acquire Data.vi" Type="VI" URL="../Shared/Acquistion/Acquire Data.vi"/>
+			</Item>
+			<Item Name="Communication" Type="Folder">
+				<Item Name="Build TCP Message.vi" Type="VI" URL="../Shared/Communication/Build TCP Message.vi"/>
+				<Item Name="Build JSON Message.vi" Type="VI" URL="../Shared/Communication/Build JSON Message.vi"/>
+				<Item Name="Connected Logic.vi" Type="VI" URL="../Shared/Communication/Connected Logic.vi"/>
+				<Item Name="Read Exact Bytes.vi" Type="VI" URL="../Shared/Communication/Read Exact Bytes.vi"/>
+				<Item Name="Read TCP Message.vi" Type="VI" URL="../Shared/Communication/Read TCP Message.vi"/>
+				<Item Name="Send Measurement.vi" Type="VI" URL="../Shared/Communication/Send Measurement.vi"/>
+				<Item Name="TCP Connection Handler.vi" Type="VI" URL="../Shared/Communication/TCP Connection Handler.vi"/>
+			</Item>
+			<Item Name="Error Handling" Type="Folder">
+				<Item Name="Check Loop Error.vi" Type="VI" URL="../Shared/Error Handling/Check Loop Error.vi"/>
+				<Item Name="Error Handler - Event Handling Loop.vi" Type="VI" URL="../Shared/Error Handling/Error Handler - Event Handling Loop.vi"/>
+				<Item Name="Error Handler - Message Handling Loop.vi" Type="VI" URL="../Shared/Error Handling/Error Handler - Message Handling Loop.vi"/>
+				<Item Name="Error Handler -TCP Write and Read Handling Loops.vi" Type="VI" URL="../Shared/Error Handling/Error Handler -TCP Write and Read Handling Loops.vi"/>
+			</Item>
+			<Item Name="Heartbeat" Type="Folder">
+				<Item Name="Client Heartbeat Scheduler.vi" Type="VI" URL="../Shared/Heartbeat/Client Heartbeat Scheduler.vi"/>
+				<Item Name="Client Heartbeat Watchdog.vi" Type="VI" URL="../Shared/Heartbeat/Client Heartbeat Watchdog.vi"/>
+			</Item>
+			<Item Name="Messaging" Type="Folder">
+				<Item Name="Message Queue.lvlib" Type="Library" URL="../Shared/Messaging/Message Queue.lvlib"/>
+				<Item Name="User Event - Stop.lvlib" Type="Library" URL="../Shared/Messaging/User Event - Stop/User Event - Stop.lvlib"/>
+			</Item>
+			<Item Name="Timing" Type="Folder">
+				<Item Name="Timer.vi" Type="VI" URL="../Shared/Timing/Timer.vi"/>
+				<Item Name="Timer Done Logic.vi" Type="VI" URL="../Shared/Timing/Timer Done Logic.vi"/>
+				<Item Name="Timer Server.vi" Type="VI" URL="../Shared/Timing/Timer Server.vi"/>
+			</Item>
+			<Item Name="Type Definitions" Type="Folder">
+				<Item Name="Enums" Type="Folder">
+					<Item Name="TCP Operations.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/TCP Operations.ctl"/>
+					<Item Name="Timer Status.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/Timer Status.ctl"/>
+					<Item Name="Real or Simulation Mode.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/Real or Simulation Mode.ctl"/>
+				</Item>
+				<Item Name="JSON Cluster.ctl" Type="VI" URL="../Shared/Type Definitions/JSON Cluster.ctl"/>
+				<Item Name="Measurements Array.ctl" Type="VI" URL="../Shared/Type Definitions/Measurements Array.ctl"/>
+				<Item Name="UI Data.ctl" Type="VI" URL="../Shared/Type Definitions/UI Data.ctl"/>
 			</Item>
 		</Item>
 		<Item Name="Project Documentation" Type="Folder">
@@ -77,52 +140,49 @@
 			</Item>
 			<Item Name="Queued Message Handler Documentation.html" Type="Document" URL="../documentation/Queued Message Handler Documentation.html"/>
 		</Item>
-		<Item Name="servers" Type="Folder">
-			<Item Name="controls" Type="Folder">
-				<Item Name="Agilent Settings Cluster.ctl" Type="VI" URL="../servers/controls/Agilent Settings Cluster.ctl"/>
+		<Item Name="Third Party" Type="Folder">
+			<Item Name="Modbus Master-master" Type="Folder">
+				<Item Name="Documentation" Type="Folder">
+					<Item Name="MB Master-EULA.txt" Type="Document" URL="../Third Party/Modbus Master-master/Documentation/MB Master-EULA.txt"/>
+					<Item Name="MB_Master - User Guide.docx" Type="Document" URL="../Third Party/Modbus Master-master/Documentation/MB_Master - User Guide.docx"/>
+					<Item Name="MB_Master - User Guide.pdf" Type="Document" URL="../Third Party/Modbus Master-master/Documentation/MB_Master - User Guide.pdf"/>
+					<Item Name="MB_Master.vi" Type="VI" URL="../Third Party/Modbus Master-master/Documentation/MB_Master.vi"/>
+					<Item Name="ReadMe.txt" Type="Document" URL="../Third Party/Modbus Master-master/Documentation/ReadMe.txt"/>
+				</Item>
+				<Item Name="Examples" Type="Folder">
+					<Item Name="MB_Master Comm Tester.vi" Type="VI" URL="../Third Party/Modbus Master-master/Examples/MB_Master Comm Tester.vi"/>
+					<Item Name="MB_Master Multiple Sessions.vi" Type="VI" URL="../Third Party/Modbus Master-master/Examples/MB_Master Multiple Sessions.vi"/>
+					<Item Name="MB_Master Simple Serial.vi" Type="VI" URL="../Third Party/Modbus Master-master/Examples/MB_Master Simple Serial.vi"/>
+					<Item Name="Plasmionique-MB Master.bin3" Type="Document" URL="../Third Party/Modbus Master-master/Examples/Plasmionique-MB Master.bin3"/>
+				</Item>
+				<Item Name="MB_ADU" Type="Folder"/>
+				<Item Name="MB_ADU_ASCII" Type="Folder"/>
+				<Item Name="MB_ADU_RTU" Type="Folder"/>
+				<Item Name="MB_ADU_Serial" Type="Folder"/>
+				<Item Name="MB_ADU_TCP" Type="Folder"/>
+				<Item Name="MB_Master" Type="Folder"/>
+				<Item Name="MB_Master_Serial" Type="Folder"/>
+				<Item Name="MB_Master_TCP" Type="Folder">
+					<Item Name="Tester.vi" Type="VI" URL="../Third Party/Modbus Master-master/MB_Master_TCP/Tester.vi"/>
+				</Item>
+				<Item Name="MB_PDU" Type="Folder"/>
+				<Item Name="MB_VISA_Lock" Type="Folder">
+					<Item Name="MB_VISA_Lock.lvlib" Type="Library" URL="../Third Party/Modbus Master-master/MB_VISA_Lock/MB_VISA_Lock.lvlib"/>
+				</Item>
+				<Item Name="Tools" Type="Folder">
+					<Item Name="Modbus Comm Tester.vi" Type="VI" URL="../Third Party/Modbus Master-master/Tools/Modbus Comm Tester.vi"/>
+					<Item Name="Transaction ID Test.vi" Type="VI" URL="../Third Party/Modbus Master-master/Tools/Transaction ID Test.vi"/>
+				</Item>
+				<Item Name="LICENSE" Type="Document" URL="../Third Party/Modbus Master-master/LICENSE"/>
+				<Item Name="MB Master.aliases" Type="Document" URL="../Third Party/Modbus Master-master/MB Master.aliases"/>
+				<Item Name="MB Master.lvlib" Type="Library" URL="../Third Party/Modbus Master-master/MB Master.lvlib"/>
+				<Item Name="MB Master.lvlps" Type="Document" URL="../Third Party/Modbus Master-master/MB Master.lvlps"/>
+				<Item Name="MB Master.lvproj" Type="Document" URL="../Third Party/Modbus Master-master/MB Master.lvproj"/>
+				<Item Name="MB Master.vipb" Type="Document" URL="../Third Party/Modbus Master-master/MB Master.vipb"/>
+				<Item Name="Plasmionique-MB Master-errors.txt" Type="Document" URL="../Third Party/Modbus Master-master/Plasmionique-MB Master-errors.txt"/>
+				<Item Name="README.md" Type="Document" URL="../Third Party/Modbus Master-master/README.md"/>
 			</Item>
-			<Item Name="Agilent 34401 Server.vi" Type="VI" URL="../servers/Agilent 34401 Server.vi"/>
 		</Item>
-		<Item Name="Support VIs" Type="Folder">
-			<Property Name="NI.SortType" Type="Int">3</Property>
-			<Item Name="Acquisition" Type="Folder">
-				<Item Name="Acquire Data.vi" Type="VI" URL="../support/Acquistion/Acquire Data.vi"/>
-			</Item>
-			<Item Name="Network" Type="Folder">
-				<Item Name="Build JSON Message.vi" Type="VI" URL="../support/Acquistion/Build JSON Message.vi"/>
-				<Item Name="Build TCP Message.vi" Type="VI" URL="../support/Network/Build TCP Message.vi"/>
-				<Item Name="Connected Logic.vi" Type="VI" URL="../support/Network/Connected Logic.vi"/>
-				<Item Name="Read Exact Bytes.vi" Type="VI" URL="../support/Network/Read Exact Bytes.vi"/>
-				<Item Name="Read TCP Message.vi" Type="VI" URL="../support/Network/Read TCP Message.vi"/>
-				<Item Name="Send Measurement.vi" Type="VI" URL="../support/Network/Send Measurement.vi"/>
-				<Item Name="TCP Connection Handler.vi" Type="VI" URL="../support/Network/TCP Connection Handler.vi"/>
-			</Item>
-			<Item Name="Timer" Type="Folder">
-				<Item Name="Client Heartbeat Scheduler.vi" Type="VI" URL="../support/Timer/Client Heartbeat Scheduler.vi"/>
-				<Item Name="Client Heartbeat Watchdog.vi" Type="VI" URL="../support/Timer/Client Heartbeat Watchdog.vi"/>
-				<Item Name="Timer.vi" Type="VI" URL="../support/Timer/Timer.vi"/>
-				<Item Name="Timer Done Logicvi.vi" Type="VI" URL="../support/Timer/Timer Done Logicvi.vi"/>
-				<Item Name="Timer Server.vi" Type="VI" URL="../support/Timer/Timer Server.vi"/>
-			</Item>
-			<Item Name="Logic" Type="Folder"/>
-			<Item Name="Message Queue.lvlib" Type="Library" URL="../support/Message Queue/Message Queue.lvlib"/>
-			<Item Name="User Event - Stop.lvlib" Type="Library" URL="../support/User Event - Stop/User Event - Stop.lvlib"/>
-			<Item Name="Check Loop Error.vi" Type="VI" URL="../support/Check Loop Error.vi"/>
-			<Item Name="Error Handler - Event Handling Loop.vi" Type="VI" URL="../support/Error Handler - Event Handling Loop.vi"/>
-			<Item Name="Error Handler - Message Handling Loop.vi" Type="VI" URL="../support/Error Handler - Message Handling Loop.vi"/>
-			<Item Name="Error Handler -TCP Write and Read Handling Loops.vi" Type="VI" URL="../support/Error Handler -TCP Write and Read Handling Loops.vi"/>
-		</Item>
-		<Item Name="Type Definitions" Type="Folder">
-			<Item Name="Enums" Type="Folder">
-				<Item Name="Real or Simulation Mode.ctl" Type="VI" URL="../controls/Enums/Real or Simulation Mode.ctl"/>
-				<Item Name="TCP Operations.ctl" Type="VI" URL="../controls/Enums/TCP Operations.ctl"/>
-				<Item Name="Timer Status.ctl" Type="VI" URL="../controls/Enums/Timer Status.ctl"/>
-			</Item>
-			<Item Name="JSON Cluster.ctl" Type="VI" URL="../controls/JSON Cluster.ctl"/>
-			<Item Name="Measurements Array.ctl" Type="VI" URL="../controls/Measurements Array.ctl"/>
-			<Item Name="UI Data.ctl" Type="VI" URL="../controls/UI Data.ctl"/>
-		</Item>
-		<Item Name="Client.vi" Type="VI" URL="../Client.vi"/>
 		<Item Name="Dependencies" Type="Dependencies"/>
 		<Item Name="Build Specifications" Type="Build">
 			<Item Name="Main Application" Type="EXE">
@@ -150,7 +210,7 @@
 				<Property Name="Source[0].itemID" Type="Str">{E7BFF366-DAB8-43B4-AA23-0662F14B8EC9}</Property>
 				<Property Name="Source[0].type" Type="Str">Container</Property>
 				<Property Name="Source[1].destinationIndex" Type="Int">0</Property>
-				<Property Name="Source[1].itemID" Type="Ref">/My Computer/Client.vi</Property>
+				<Property Name="Source[1].itemID" Type="Ref"></Property>
 				<Property Name="Source[1].sourceInclusion" Type="Str">TopLevel</Property>
 				<Property Name="Source[1].type" Type="Str">VI</Property>
 				<Property Name="SourceCount" Type="Int">2</Property>
