@@ -58,39 +58,41 @@ The current proof of concept uses an Agilent 34401A server and a separate client
 ## High-level architecture
 
 ```mermaid
-flowchart TB
-    subgraph S["Instrument Server — Independent Application"]
+flowchart LR
+    subgraph S["Instrument Server (Independent App)"]
         direction TB
         SUI["Server UI"]
-        INST["Instrument I/O<br/>(VISA / device-specific commands)"]
-        ACQ["Acquisition & measurement handling"]
-        SJSON["JSON message construction"]
-        STX["TCP write loop"]
-        SRX["TCP read loop"]
-        SCM["Server connection manager"]
+        INST["Instrument I/O<br/>(NI-VISA / SCPI)"]
+        SQMH["QMH Execution &<br/>Acquisition Loop"]
+        SJSON["JSON Serializer"]
+        STX["TCP Write Loop"]
+        SRX["TCP Read Loop"]
+        SCM["Server Connection<br/>Manager"]
 
-        SUI --> ACQ
-        INST <--> ACQ
-        ACQ --> SJSON --> STX
-        SRX --> SCM
+        SUI -->|"User commands"| SQMH
+        INST <-->|"Hardware I/O"| SQMH
+        SQMH -->|"Measurement data"| SJSON --> STX
+        SRX -->|"Incoming commands"| SQMH
+        SRX <--> SCM
         STX <--> SCM
     end
 
     subgraph C["Central Client"]
         direction TB
-        CTX["TCP write loop"]
-        CRX["TCP read loop"]
-        CCM["Client connection manager"]
-        PARSE["JSON parsing & message routing"]
-        CUI["Client UI / measurement display"]
+        CTX["TCP Write Loop"]
+        CRX["TCP Read Loop"]
+        CCM["Client Connection<br/>Manager"]
+        PARSE["JSON Parser &<br/>Message Router"]
+        CQMH["Client QMH /<br/>UI Display"]
 
         CTX <--> CCM
         CCM <--> CRX
-        CRX --> PARSE --> CUI
+        CRX --> PARSE --> CQMH
+        CQMH -->|"Heartbeat / commands"| CTX
     end
 
-    STX <-->|"Persistent TCP connection<br/>(length-prefixed JSON)"| CRX
-    CTX -->|"Heartbeat / future commands"| SRX
+    STX -->|"Persistent TCP Stream<br/>(Length-Prefixed JSON)"| CRX
+    CTX -->|"Heartbeat / Control<br/>(Length-Prefixed JSON)"| SRX
 ```
 
 ### Instrument server
