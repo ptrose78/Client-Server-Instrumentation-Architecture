@@ -74,12 +74,13 @@
 			</Item>
 			<Item Name="Communication" Type="Folder">
 				<Item Name="Build TCP Message.vi" Type="VI" URL="../Shared/Communication/Build TCP Message.vi"/>
-				<Item Name="Build JSON Message.vi" Type="VI" URL="../Shared/Communication/Build JSON Message.vi"/>
 				<Item Name="Connected Logic.vi" Type="VI" URL="../Shared/Communication/Connected Logic.vi"/>
 				<Item Name="Read Exact Bytes.vi" Type="VI" URL="../Shared/Communication/Read Exact Bytes.vi"/>
 				<Item Name="Read TCP Message.vi" Type="VI" URL="../Shared/Communication/Read TCP Message.vi"/>
 				<Item Name="Send Measurement.vi" Type="VI" URL="../Shared/Communication/Send Measurement.vi"/>
 				<Item Name="TCP Connection Handler.vi" Type="VI" URL="../Shared/Communication/TCP Connection Handler.vi"/>
+				<Item Name="Write Exact Bytes.vi" Type="VI" URL="../Shared/Communication/Write Exact Bytes.vi"/>
+				<Item Name="Write TCP Message.vi" Type="VI" URL="../Shared/Communication/Write TCP Message.vi"/>
 			</Item>
 			<Item Name="Error Handling" Type="Folder">
 				<Item Name="Check Loop Error.vi" Type="VI" URL="../Shared/Error Handling/Check Loop Error.vi"/>
@@ -90,6 +91,9 @@
 			<Item Name="Heartbeat" Type="Folder">
 				<Item Name="Client Heartbeat Scheduler.vi" Type="VI" URL="../Shared/Heartbeat/Client Heartbeat Scheduler.vi"/>
 				<Item Name="Client Heartbeat Watchdog.vi" Type="VI" URL="../Shared/Heartbeat/Client Heartbeat Watchdog.vi"/>
+			</Item>
+			<Item Name="Helpers" Type="Folder">
+				<Item Name="Calculate Substring.vi" Type="VI" URL="../Shared/Helpers/Calculate Substring.vi"/>
 			</Item>
 			<Item Name="Messaging" Type="Folder">
 				<Item Name="Message Queue.lvlib" Type="Library" URL="../Shared/Messaging/Message Queue.lvlib"/>
@@ -183,6 +187,10 @@
 				<Item Name="README.md" Type="Document" URL="../Third Party/Modbus Master-master/README.md"/>
 			</Item>
 		</Item>
+		<Item Name="Tests" Type="Folder">
+			<Item Name="Test - Build JSON Message.vi" Type="VI" URL="../Tests/Test - Build JSON Message.vi"/>
+		</Item>
+		<Item Name="Build JSON Message.vi" Type="VI" URL="../Shared/Communication/Build JSON Message.vi"/>
 		<Item Name="Dependencies" Type="Dependencies"/>
 		<Item Name="Build Specifications" Type="Build">
 			<Item Name="Main Application" Type="EXE">
