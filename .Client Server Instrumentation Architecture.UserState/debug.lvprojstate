@@ -80,10 +80,6 @@
           <SignalUID value="171"/>
           <SignalUID value="9194"/>
           <SignalUID value="8778"/>
-          <SignalUID value="8507"/>
-          <SignalUID value="8458"/>
-          <SignalUID value="8131"/>
-          <SignalUID value="6075"/>
         </Generic>
       </Probes>
     </VI>
@@ -129,10 +125,6 @@
           <SignalUID value="5397"/>
           <SignalUID value="3979"/>
           <SignalUID value="4570"/>
-          <SignalUID value="6608"/>
-          <SignalUID value="2859"/>
-          <SignalUID value="3921"/>
-          <SignalUID value="918"/>
         </Generic>
       </Probes>
     </VI>
@@ -172,52 +164,32 @@
       </Breakpoints>
       <Probes>
         <Generic>
-          <SignalUID value="5958"/>
-          <SignalUID value="9255"/>
-          <SignalUID value="5961"/>
-          <SignalUID value="5955"/>
-          <SignalUID value="5967"/>
-          <SignalUID value="2973"/>
           <SignalUID value="2220"/>
-          <SignalUID value="3706"/>
-          <SignalUID value="5946"/>
-          <SignalUID value="5943"/>
-          <SignalUID value="5934"/>
-          <SignalUID value="5931"/>
           <SignalUID value="5952"/>
-          <SignalUID value="5940"/>
-          <SignalUID value="3688"/>
-          <SignalUID value="10277"/>
-          <SignalUID value="10286"/>
-          <SignalUID value="9942"/>
           <SignalUID value="9945"/>
-          <SignalUID value="10578"/>
-          <SignalUID value="823"/>
-          <SignalUID value="10563"/>
-          <SignalUID value="10554"/>
-          <SignalUID value="4208"/>
-          <SignalUID value="4202"/>
-          <SignalUID value="4241"/>
-          <SignalUID value="4226"/>
-          <SignalUID value="4205"/>
-          <SignalUID value="4223"/>
-          <SignalUID value="10610"/>
-          <SignalUID value="10440"/>
-          <SignalUID value="10452"/>
-          <SignalUID value="10274"/>
-          <SignalUID value="4196"/>
-          <SignalUID value="8968"/>
-          <SignalUID value="10400"/>
-          <SignalUID value="10394"/>
-          <SignalUID value="10397"/>
-          <SignalUID value="4232"/>
-          <SignalUID value="10581"/>
-          <SignalUID value="9951"/>
           <SignalUID value="4214"/>
-          <SignalUID value="9933"/>
           <SignalUID value="14742"/>
-          <SignalUID value="14748"/>
-          <SignalUID value="4790"/>
+        </Generic>
+      </Probes>
+    </VI>
+    <VI name="Read Client Config.vi">
+      <Breakpoints>
+        <NodeIndexes>
+        </NodeIndexes>
+        <SignalIndexes>
+        </SignalIndexes>
+      </Breakpoints>
+      <Probes>
+        <Generic>
+          <SignalUID value="525"/>
+          <SignalUID value="1524"/>
+          <SignalUID value="1069"/>
+          <SignalUID value="1101"/>
+          <SignalUID value="3696"/>
+          <SignalUID value="3746"/>
+          <SignalUID value="1029"/>
+          <SignalUID value="1111"/>
+          <SignalUID value="5055"/>
         </Generic>
       </Probes>
     </VI>

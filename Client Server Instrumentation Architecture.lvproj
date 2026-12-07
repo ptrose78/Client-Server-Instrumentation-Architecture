@@ -32,6 +32,7 @@
 		</Item>
 		<Item Name="Client" Type="Folder">
 			<Item Name="Client.vi" Type="VI" URL="../Client/Client.vi"/>
+			<Item Name="ClientConfig.ini" Type="Document" URL="../Client/ClientConfig.ini"/>
 		</Item>
 		<Item Name="Instrument Servers" Type="Folder">
 			<Item Name="Agilent 34401" Type="Folder">
@@ -39,10 +40,12 @@
 					<Item Name="Agilent Settings Cluster.ctl" Type="VI" URL="../Instrument Servers/Agilent 34401/controls/Agilent Settings Cluster.ctl"/>
 				</Item>
 				<Item Name="Agilent 34401 Server.vi" Type="VI" URL="../Instrument Servers/Agilent 34401/Agilent 34401 Server.vi"/>
+				<Item Name="ServerConfig.ini" Type="Document" URL="../Instrument Servers/Agilent 34401/ServerConfig.ini"/>
 			</Item>
 			<Item Name="Common" Type="Folder"/>
 			<Item Name="Modbus" Type="Folder">
 				<Item Name="Modbus Server.vi" Type="VI" URL="../Instrument Servers/Modbus/Modbus Server.vi"/>
+				<Item Name="ServerConfig.ini" Type="Document" URL="../Instrument Servers/Modbus/ServerConfig.ini"/>
 			</Item>
 		</Item>
 		<Item Name="Instrumentation Drivers" Type="Folder">
@@ -73,6 +76,7 @@
 				<Item Name="Acquire Data.vi" Type="VI" URL="../Shared/Acquistion/Acquire Data.vi"/>
 			</Item>
 			<Item Name="Communication" Type="Folder">
+				<Item Name="Build JSON Message.vi" Type="VI" URL="../Shared/Communication/Build JSON Message.vi"/>
 				<Item Name="Build TCP Message.vi" Type="VI" URL="../Shared/Communication/Build TCP Message.vi"/>
 				<Item Name="Connected Logic.vi" Type="VI" URL="../Shared/Communication/Connected Logic.vi"/>
 				<Item Name="Read Exact Bytes.vi" Type="VI" URL="../Shared/Communication/Read Exact Bytes.vi"/>
@@ -111,12 +115,12 @@
 					<Item Name="Real or Simulation Mode.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/Real or Simulation Mode.ctl"/>
 				</Item>
 				<Item Name="State" Type="Folder">
-					<Item Name="Instrument Connection State.ctl" Type="VI" URL="../Shared/Type Definitions/Instrument Connection State.ctl"/>
-					<Item Name="Server Connection State.ctl" Type="VI" URL="../Shared/Type Definitions/Server Connection State.ctl"/>
+					<Item Name="Instrument Connection State.ctl" Type="VI" URL="../Shared/Type Definitions/State/Instrument Connection State.ctl"/>
+					<Item Name="Server Connection State.ctl" Type="VI" URL="../Shared/Type Definitions/State/Server Connection State.ctl"/>
 				</Item>
 				<Item Name="Configuration" Type="Folder">
-					<Item Name="Instrument Configuration.ctl" Type="VI" URL="../Shared/Type Definitions/Instrument Configuration.ctl"/>
-					<Item Name="Client Configuration.ctl" Type="VI" URL="../Shared/Type Definitions/Client Configuration.ctl"/>
+					<Item Name="Client Configuration.ctl" Type="VI" URL="../Shared/Type Definitions/Configuration/Client Configuration.ctl"/>
+					<Item Name="Instrument Configuration.ctl" Type="VI" URL="../Shared/Type Definitions/Configuration/Instrument Configuration.ctl"/>
 				</Item>
 				<Item Name="JSON Cluster.ctl" Type="VI" URL="../Shared/Type Definitions/JSON Cluster.ctl"/>
 				<Item Name="Measurements Array.ctl" Type="VI" URL="../Shared/Type Definitions/Measurements Array.ctl"/>
@@ -198,7 +202,7 @@
 		<Item Name="Tests" Type="Folder">
 			<Item Name="Test - Build JSON Message.vi" Type="VI" URL="../Tests/Test - Build JSON Message.vi"/>
 		</Item>
-		<Item Name="Build JSON Message.vi" Type="VI" URL="../Shared/Communication/Build JSON Message.vi"/>
+		<Item Name="Read Client Config.vi" Type="VI" URL="../Client/Read Client Config.vi"/>
 		<Item Name="Dependencies" Type="Dependencies"/>
 		<Item Name="Build Specifications" Type="Build">
 			<Item Name="Main Application" Type="EXE">
