@@ -110,6 +110,14 @@
 					<Item Name="Timer Status.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/Timer Status.ctl"/>
 					<Item Name="Real or Simulation Mode.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/Real or Simulation Mode.ctl"/>
 				</Item>
+				<Item Name="State" Type="Folder">
+					<Item Name="Instrument Connection State.ctl" Type="VI" URL="../Shared/Type Definitions/Instrument Connection State.ctl"/>
+					<Item Name="Server Connection State.ctl" Type="VI" URL="../Shared/Type Definitions/Server Connection State.ctl"/>
+				</Item>
+				<Item Name="Configuration" Type="Folder">
+					<Item Name="Instrument Configuration.ctl" Type="VI" URL="../Shared/Type Definitions/Instrument Configuration.ctl"/>
+					<Item Name="Client Configuration.ctl" Type="VI" URL="../Shared/Type Definitions/Client Configuration.ctl"/>
+				</Item>
 				<Item Name="JSON Cluster.ctl" Type="VI" URL="../Shared/Type Definitions/JSON Cluster.ctl"/>
 				<Item Name="Measurements Array.ctl" Type="VI" URL="../Shared/Type Definitions/Measurements Array.ctl"/>
 				<Item Name="UI Data.ctl" Type="VI" URL="../Shared/Type Definitions/UI Data.ctl"/>
