@@ -32,18 +32,21 @@
 		</Item>
 		<Item Name="Client" Type="Folder">
 			<Item Name="Client.vi" Type="VI" URL="../Client/Client.vi"/>
+			<Item Name="Read Client Config.vi" Type="VI" URL="../Client/Read Client Config.vi"/>
 			<Item Name="ClientConfig.ini" Type="Document" URL="../Client/ClientConfig.ini"/>
 		</Item>
 		<Item Name="Instrument Servers" Type="Folder">
-			<Item Name="Agilent 34401" Type="Folder">
+			<Item Name="Agilent 34401 Server" Type="Folder">
 				<Item Name="controls" Type="Folder">
 					<Item Name="Agilent Settings Cluster.ctl" Type="VI" URL="../Instrument Servers/Agilent 34401/controls/Agilent Settings Cluster.ctl"/>
 				</Item>
 				<Item Name="Agilent 34401 Server.vi" Type="VI" URL="../Instrument Servers/Agilent 34401/Agilent 34401 Server.vi"/>
 				<Item Name="ServerConfig.ini" Type="Document" URL="../Instrument Servers/Agilent 34401/ServerConfig.ini"/>
 			</Item>
-			<Item Name="Common" Type="Folder"/>
-			<Item Name="Modbus" Type="Folder">
+			<Item Name="Common" Type="Folder">
+				<Item Name="Read Server Config.vi" Type="VI" URL="../Instrument Servers/Common/Read Server Config.vi"/>
+			</Item>
+			<Item Name="Modbus Server" Type="Folder">
 				<Item Name="Modbus Server.vi" Type="VI" URL="../Instrument Servers/Modbus/Modbus Server.vi"/>
 				<Item Name="ServerConfig.ini" Type="Document" URL="../Instrument Servers/Modbus/ServerConfig.ini"/>
 			</Item>
@@ -119,8 +122,12 @@
 					<Item Name="Server Connection State.ctl" Type="VI" URL="../Shared/Type Definitions/State/Server Connection State.ctl"/>
 				</Item>
 				<Item Name="Configuration" Type="Folder">
+					<Item Name="Acquisition Configuration.ctl" Type="VI" URL="../Shared/Type Definitions/Configuration/Acquisition Configuration.ctl"/>
 					<Item Name="Client Configuration.ctl" Type="VI" URL="../Shared/Type Definitions/Configuration/Client Configuration.ctl"/>
 					<Item Name="Instrument Configuration.ctl" Type="VI" URL="../Shared/Type Definitions/Configuration/Instrument Configuration.ctl"/>
+					<Item Name="Server Network Configuration.ctl" Type="VI" URL="../Shared/Type Definitions/Configuration/Server Network Configuration.ctl"/>
+					<Item Name="Instrument Hardware Configuration.ctl" Type="VI" URL="../Shared/Type Definitions/Configuration/Instrument Hardware Configuration.ctl"/>
+					<Item Name="Server Configuration.ctl" Type="VI" URL="../Shared/Type Definitions/Configuration/Server Configuration.ctl"/>
 				</Item>
 				<Item Name="JSON Cluster.ctl" Type="VI" URL="../Shared/Type Definitions/JSON Cluster.ctl"/>
 				<Item Name="Measurements Array.ctl" Type="VI" URL="../Shared/Type Definitions/Measurements Array.ctl"/>
@@ -202,7 +209,6 @@
 		<Item Name="Tests" Type="Folder">
 			<Item Name="Test - Build JSON Message.vi" Type="VI" URL="../Tests/Test - Build JSON Message.vi"/>
 		</Item>
-		<Item Name="Read Client Config.vi" Type="VI" URL="../Client/Read Client Config.vi"/>
 		<Item Name="Dependencies" Type="Dependencies"/>
 		<Item Name="Build Specifications" Type="Build">
 			<Item Name="Main Application" Type="EXE">

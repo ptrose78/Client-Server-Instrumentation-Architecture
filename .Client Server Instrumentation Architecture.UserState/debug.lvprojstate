@@ -209,6 +209,20 @@
         </Generic>
       </Probes>
     </VI>
+    <VI name="Read Server Config.vi">
+      <Breakpoints>
+        <NodeIndexes>
+        </NodeIndexes>
+        <SignalIndexes>
+        </SignalIndexes>
+      </Breakpoints>
+      <Probes>
+        <Generic>
+          <SignalUID value="1069"/>
+          <SignalUID value="176"/>
+        </Generic>
+      </Probes>
+    </VI>
     <VI name="Read TCP Message.vi">
       <Breakpoints>
         <NodeIndexes>
