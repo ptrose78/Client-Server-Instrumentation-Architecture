@@ -24,8 +24,8 @@
 		<Property Name="server.vi.propertiesEnabled" Type="Bool">true</Property>
 		<Property Name="specify.custom.address" Type="Bool">false</Property>
 		<Item Name="Examples" Type="Folder">
-			<Item Name="Simple TCP - Client.vi" Type="VI" URL="../examples/Simple TCP - Client.vi"/>
-			<Item Name="Simple TCP - Server.vi" Type="VI" URL="../examples/Simple TCP - Server.vi"/>
+			<Item Name="Simple TCP - Client.vi" Type="VI" URL="../Examples/Simple TCP - Client.vi"/>
+			<Item Name="Simple TCP - Server.vi" Type="VI" URL="../Examples/Simple TCP - Server.vi"/>
 			<Item Name="Simple TCP.aliases" Type="Document" URL="../examples/Simple TCP.aliases"/>
 			<Item Name="Simple TCP.lvlps" Type="Document" URL="../examples/Simple TCP.lvlps"/>
 			<Item Name="Simple TCP.lvproj" Type="Document" URL="../examples/Simple TCP.lvproj"/>
@@ -41,6 +41,7 @@
 					<Item Name="Agilent Settings Cluster.ctl" Type="VI" URL="../Instrument Servers/Agilent 34401/controls/Agilent Settings Cluster.ctl"/>
 				</Item>
 				<Item Name="Agilent 34401 Server.vi" Type="VI" URL="../Instrument Servers/Agilent 34401/Agilent 34401 Server.vi"/>
+				<Item Name="Agilent Timer Server.vi" Type="VI" URL="../Instrument Servers/Agilent 34401/Agilent Timer Server.vi"/>
 				<Item Name="ServerConfig.ini" Type="Document" URL="../Instrument Servers/Agilent 34401/ServerConfig.ini"/>
 			</Item>
 			<Item Name="Common" Type="Folder">
@@ -48,6 +49,7 @@
 			</Item>
 			<Item Name="Modbus Server" Type="Folder">
 				<Item Name="Modbus Server.vi" Type="VI" URL="../Instrument Servers/Modbus/Modbus Server.vi"/>
+				<Item Name="Modbus Timer Server.vi" Type="VI" URL="../Instrument Servers/Modbus/Modbus Timer Server.vi"/>
 				<Item Name="ServerConfig.ini" Type="Document" URL="../Instrument Servers/Modbus/ServerConfig.ini"/>
 			</Item>
 		</Item>
@@ -82,10 +84,13 @@
 				<Item Name="Build JSON Message.vi" Type="VI" URL="../Shared/Communication/Build JSON Message.vi"/>
 				<Item Name="Build TCP Message.vi" Type="VI" URL="../Shared/Communication/Build TCP Message.vi"/>
 				<Item Name="Connected Logic.vi" Type="VI" URL="../Shared/Communication/Connected Logic.vi"/>
+				<Item Name="Create Instrument Connection Manager.vi" Type="VI" URL="../Shared/Communication/Create Instrument Connection Manager.vi"/>
+				<Item Name="Instrument Connection Manager.vi" Type="VI" URL="../Shared/Communication/Instrument Connection Manager.vi"/>
 				<Item Name="Read Exact Bytes.vi" Type="VI" URL="../Shared/Communication/Read Exact Bytes.vi"/>
 				<Item Name="Read TCP Message.vi" Type="VI" URL="../Shared/Communication/Read TCP Message.vi"/>
 				<Item Name="Send Measurement.vi" Type="VI" URL="../Shared/Communication/Send Measurement.vi"/>
 				<Item Name="TCP Connection Handler.vi" Type="VI" URL="../Shared/Communication/TCP Connection Handler.vi"/>
+				<Item Name="Transform Queues.vi" Type="VI" URL="../Shared/Type Definitions/Communication/Transform Queues.vi"/>
 				<Item Name="Write Exact Bytes.vi" Type="VI" URL="../Shared/Communication/Write Exact Bytes.vi"/>
 				<Item Name="Write TCP Message.vi" Type="VI" URL="../Shared/Communication/Write TCP Message.vi"/>
 			</Item>
@@ -113,9 +118,12 @@
 			</Item>
 			<Item Name="Type Definitions" Type="Folder">
 				<Item Name="Enums" Type="Folder">
-					<Item Name="TCP Operations.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/TCP Operations.ctl"/>
-					<Item Name="Timer Status.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/Timer Status.ctl"/>
+					<Item Name="Connection States.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/Connection States.ctl"/>
+					<Item Name="Connection Manager Message Type.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/Connection Manager Message Type.ctl"/>
+					<Item Name="Instrument Manager Status.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/Instrument Manager Status.ctl"/>
 					<Item Name="Real or Simulation Mode.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/Real or Simulation Mode.ctl"/>
+					<Item Name="Timer Status.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/Timer Status.ctl"/>
+					<Item Name="TCP Operations.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/TCP Operations.ctl"/>
 				</Item>
 				<Item Name="State" Type="Folder">
 					<Item Name="Instrument Connection State.ctl" Type="VI" URL="../Shared/Type Definitions/State/Instrument Connection State.ctl"/>
@@ -129,9 +137,14 @@
 					<Item Name="Instrument Hardware Configuration.ctl" Type="VI" URL="../Shared/Type Definitions/Configuration/Instrument Hardware Configuration.ctl"/>
 					<Item Name="Server Configuration.ctl" Type="VI" URL="../Shared/Type Definitions/Configuration/Server Configuration.ctl"/>
 				</Item>
-				<Item Name="JSON Cluster.ctl" Type="VI" URL="../Shared/Type Definitions/JSON Cluster.ctl"/>
-				<Item Name="Measurements Array.ctl" Type="VI" URL="../Shared/Type Definitions/Measurements Array.ctl"/>
-				<Item Name="UI Data.ctl" Type="VI" URL="../Shared/Type Definitions/UI Data.ctl"/>
+				<Item Name="Communication" Type="Folder">
+					<Item Name="JSON Cluster.ctl" Type="VI" URL="../Shared/Type Definitions/Communication/JSON Cluster.ctl"/>
+					<Item Name="Measurements Array.ctl" Type="VI" URL="../Shared/Type Definitions/Communication/Measurements Array.ctl"/>
+					<Item Name="Connection Manager Message Data.ctl" Type="VI" URL="../Shared/Type Definitions/Enums/Connection Manager Message Data.ctl"/>
+					<Item Name="Instrument Queues.ctl" Type="VI" URL="../Shared/Type Definitions/Communication/Instrument Queues.ctl"/>
+				</Item>
+				<Item Name="Message Data.ctl" Type="VI" URL="../Shared/Type Definitions/Communication/Message Data.ctl"/>
+				<Item Name="Message Queues Cluster.ctl" Type="VI" URL="../Shared/Type Definitions/Communication/Message Queues Cluster.ctl"/>
 			</Item>
 		</Item>
 		<Item Name="Project Documentation" Type="Folder">
@@ -208,6 +221,14 @@
 		</Item>
 		<Item Name="Tests" Type="Folder">
 			<Item Name="Test - Build JSON Message.vi" Type="VI" URL="../Tests/Test - Build JSON Message.vi"/>
+		</Item>
+		<Item Name="Sandbox" Type="Folder">
+			<Item Name="Sandbox - TCP Connection Handler.vi" Type="VI" URL="../Sandbox/Sandbox - TCP Connection Handler.vi"/>
+			<Item Name="Sandbox - Write TCP Message.vi" Type="VI" URL="../Sandbox/Sandbox - Write TCP Message.vi"/>
+			<Item Name="Sandbox - Read TCP Message.vi" Type="VI" URL="../Sandbox/Sandbox - Read TCP Message.vi"/>
+			<Item Name="Sandbox - Read Exact Bytes.vi" Type="VI" URL="../Sandbox/Sandbox - Read Exact Bytes.vi"/>
+			<Item Name="Sandbox - Write Exact Bytes.vi" Type="VI" URL="../Sandbox/Sandbox - Write Exact Bytes.vi"/>
+			<Item Name="Sandbox - Junk.vi" Type="VI" URL="../Sandbox/Sandbox - Junk.vi"/>
 		</Item>
 		<Item Name="Dependencies" Type="Dependencies"/>
 		<Item Name="Build Specifications" Type="Build">
