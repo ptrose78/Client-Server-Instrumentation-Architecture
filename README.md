@@ -8,6 +8,7 @@ TCP/IP using a common JSON message format.
 
 -   [Overview](#overview)
 -   [Objectives](#objectives)
+-   [Demonstration Videos](#demonstration-videos)
 -   [Quick start: using the
     application](#quick-start-using-the-application)
 -   [High-level architecture](#high-level-architecture)
@@ -48,6 +49,22 @@ This remains a proof of concept. Simulated acquisition demonstrates
 software behavior and message transport; it does not establish that
 physical instrument communication has been
 validated.
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+## Demonstration Videos
+
+### Demonstration 1 – Independent Instrument Servers
+
+Demonstrates the Modbus and Agilent 34401A server applications operating independently, including their configurations and simulated data acquisition.
+
+[Watch Video: LabVIEW Instrument Integration | Demonstrating Independent Instrument Servers](https://www.youtube.com/watch?v=2vNbPRN7fHU)
+
+### Demonstration 2 – Centralized Client and Data Acquisition
+
+Demonstrates the centralized LabVIEW client connecting to both instrument servers and receiving measurement data from each application.
+
+[Watch Video: LabVIEW Instrument Integration | Centralized Client and Data Acquisition](https://www.youtube.com/watch?v=U1DVDq1SoUw)
 
 [↑ Back to Table of Contents](#table-of-contents)
 
