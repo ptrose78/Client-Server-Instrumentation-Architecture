@@ -1,4 +1,4 @@
-# Client--Server Instrumentation Architecture
+# Client-Server Instrumentation Architecture
 
 A LabVIEW proof of concept for integrating standalone instruments with a
 centralized client, acquiring measurement data, and transporting it over
