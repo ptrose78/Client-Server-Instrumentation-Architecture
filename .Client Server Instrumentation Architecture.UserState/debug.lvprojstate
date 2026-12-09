@@ -94,6 +94,15 @@
           <SignalUID value="5769"/>
           <SignalUID value="2108"/>
           <SignalUID value="8288"/>
+          <SignalUID value="1796"/>
+          <SignalUID value="1148"/>
+          <SignalUID value="1712"/>
+          <SignalUID value="2625"/>
+          <SignalUID value="3511"/>
+          <SignalUID value="3537"/>
+          <SignalUID value="6488"/>
+          <SignalUID value="7029"/>
+          <SignalUID value="7043"/>
         </Generic>
       </Probes>
     </VI>
@@ -155,6 +164,10 @@
           <SignalUID value="1148"/>
           <SignalUID value="3192"/>
           <SignalUID value="2987"/>
+          <SignalUID value="2549"/>
+          <SignalUID value="4239"/>
+          <SignalUID value="5730"/>
+          <SignalUID value="3376"/>
         </Generic>
       </Probes>
     </VI>
@@ -188,7 +201,6 @@
         <NodeIndexes>
         </NodeIndexes>
         <SignalIndexes>
-          <Signal index="2643" enabled="1"/>
         </SignalIndexes>
       </Breakpoints>
       <Probes>
@@ -616,6 +628,11 @@
           <SignalUID value="10610"/>
           <SignalUID value="8466"/>
           <SignalUID value="15451"/>
+          <SignalUID value="4799"/>
+          <SignalUID value="4790"/>
+          <SignalUID value="9169"/>
+          <SignalUID value="9251"/>
+          <SignalUID value="8187"/>
         </Generic>
       </Probes>
     </VI>
