@@ -146,6 +146,9 @@
 				<Item Name="Message Data.ctl" Type="VI" URL="../Shared/Type Definitions/Communication/Message Data.ctl"/>
 				<Item Name="Message Queues Cluster.ctl" Type="VI" URL="../Shared/Type Definitions/Communication/Message Queues Cluster.ctl"/>
 			</Item>
+			<Item Name="Database" Type="Folder">
+				<Item Name="UDAL.lvlib" Type="Library" URL="../Shared/Database/UDAL.lvlib"/>
+			</Item>
 		</Item>
 		<Item Name="Project Documentation" Type="Folder">
 			<Property Name="NI.SortType" Type="Int">3</Property>

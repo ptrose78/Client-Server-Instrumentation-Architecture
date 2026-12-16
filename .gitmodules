@@ -1,0 +1,3 @@
+[submodule "Shared/Database"]
+	path = Shared/Database
+	url = https://github.com/ptrose78/LabVIEW-Universal-Database-Access-Library.git
