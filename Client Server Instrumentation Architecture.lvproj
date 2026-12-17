@@ -233,6 +233,9 @@
 			<Item Name="Sandbox - Write Exact Bytes.vi" Type="VI" URL="../Sandbox/Sandbox - Write Exact Bytes.vi"/>
 			<Item Name="Sandbox - Junk.vi" Type="VI" URL="../Sandbox/Sandbox - Junk.vi"/>
 		</Item>
+		<Item Name="Data" Type="Folder">
+			<Item Name="Data.sqlite" Type="Document" URL="../Data/Data.sqlite"/>
+		</Item>
 		<Item Name="Dependencies" Type="Dependencies"/>
 		<Item Name="Build Specifications" Type="Build">
 			<Item Name="Main Application" Type="EXE">

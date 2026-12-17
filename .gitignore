@@ -20,3 +20,13 @@
 
 # Videos
 *.mp4
+
+# SQLite databases
+Data/*.sqlite
+Data/*.sqlite3
+Data/*.db
+
+# SQLite temporary files
+Data/*.sqlite-journal
+Data/*.sqlite-wal
+Data/*.sqlite-shm
