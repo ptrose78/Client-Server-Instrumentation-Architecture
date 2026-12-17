@@ -12,6 +12,7 @@ TCP/IP using a common JSON message format.
 -   [Quick start: using the
     application](#quick-start-using-the-application)
 -   [High-level architecture](#high-level-architecture)
+-   [Database persistence](#database-persistence)
 -   [Configuration](#configuration)
 -   [Communication design](#communication-design)
 -   [Connection monitoring and error
@@ -33,11 +34,12 @@ A server owns instrument-specific configuration, communication, and
 acquisition. It exposes measurement data and status information to a
 central client through a common TCP/IP protocol.
 
-The project includes separate Agilent and Modbus server examples,
-along with a central `Client.vi`. The Agilent server and Modbus servers are structured
-around VISA communication and Modbus communication respectively. Each includes simulated
-data acquisition for exercising the application data flow
-without requiring live instrument measurements.
+The project includes separate Agilent and Modbus server examples, along
+with a central `Client.vi`. The Agilent server and Modbus servers are
+structured around VISA communication and Modbus communication
+respectively. Each includes simulated data acquisition for exercising
+the application data flow without requiring live instrument
+measurements.
 
 The client is being developed to manage multiple independently
 configured instrument servers. Each server can be started independently;
@@ -47,24 +49,29 @@ client-level measurement display and routing.
 
 This remains a proof of concept. Simulated acquisition demonstrates
 software behavior and message transport; it does not establish that
-physical instrument communication has been
-validated.
+physical instrument communication has been validated.
 
 [↑ Back to Table of Contents](#table-of-contents)
 
 ## Demonstration Videos
 
-### Demonstration 1 – Independent Instrument Servers
+### Demonstration 1 -- Independent Instrument Servers
 
-Demonstrates the Modbus and Agilent 34401A server applications operating independently, including their configurations and simulated data acquisition.
+Demonstrates the Modbus and Agilent 34401A server applications operating
+independently, including their configurations and simulated data
+acquisition.
 
-[Watch Video: LabVIEW Instrument Integration | Demonstrating Independent Instrument Servers](https://www.youtube.com/watch?v=2vNbPRN7fHU)
+[Watch Video: LabVIEW Instrument Integration \| Demonstrating
+Independent Instrument
+Servers](https://www.youtube.com/watch?v=2vNbPRN7fHU)
 
-### Demonstration 2 – Centralized Client and Data Acquisition
+### Demonstration 2 -- Centralized Client and Data Acquisition
 
-Demonstrates the centralized LabVIEW client connecting to both instrument servers and receiving measurement data from each application.
+Demonstrates the centralized LabVIEW client connecting to both
+instrument servers and receiving measurement data from each application.
 
-[Watch Video: LabVIEW Instrument Integration | Centralized Client and Data Acquisition](https://www.youtube.com/watch?v=U1DVDq1SoUw)
+[Watch Video: LabVIEW Instrument Integration \| Centralized Client and
+Data Acquisition](https://www.youtube.com/watch?v=U1DVDq1SoUw)
 
 [↑ Back to Table of Contents](#table-of-contents)
 
@@ -159,8 +166,10 @@ The central client is responsible for:
 -   Receive and decode framed TCP messages.
 -   Parse JSON and route messages according to their type.
 -   Display measurements received from connected servers.
--   Provide a foundation for future multi-instrument aggregation,
-    storage, and monitoring.
+-   Route received measurements to a dedicated database loop for
+    centralized SQLite persistence.
+-   Use the separately maintained Universal Database Access Library
+    (UDAL) for database operations.
 
 The client-side design uses an asynchronous
 `Instrument Connection Manager.vi` for each instrument connection. Each
@@ -174,6 +183,113 @@ The client-level message handler retains the configuration and runtime
 information needed to communicate with the individual managers.
 Multi-instance lifecycle behavior and coordinated shutdown remain areas
 of active development and testing.
+
+[↑ Back to Table of Contents](#table-of-contents)
+
+## Database persistence
+
+The central client includes an initial SQLite persistence
+implementation. Database operations are handled by a dedicated Database
+Loop rather than being performed directly by the Message Handling Loop.
+This keeps database work separate from the processing of incoming
+instrument messages.
+
+### Database architecture
+
+The database data path is:
+
+``` text
+Instrument server
+       |
+       v
+Client TCP communication
+       |
+       v
+Message Handling Loop
+       |
+       +----> Update client measurement indicators
+       |
+       v
+Database request queue
+       |
+       v
+Database Loop
+       |
+       v
+Universal Database Access Library (UDAL)
+       |
+       v
+SQLite database
+```
+
+When the client receives a `Measurement Received` message, the Message
+Handling Loop extracts the measurement data and routes it to the
+Database Loop. The Database Loop processes the request independently and
+uses UDAL to execute the SQLite operation.
+
+### Database Loop
+
+The Database Loop is an application-level component of the Client. Its
+responsibilities currently include:
+
+-   Initialize the SQLite database connection.
+-   Create the `ServerRecords` table if it does not already exist.
+-   Process measurement insertion requests.
+-   Close the database connection during shutdown.
+
+The loop separates database lifecycle and persistence operations from
+instrument communication and UI/message handling.
+
+### SQLite implementation
+
+The initial `ServerRecords` table uses the following schema:
+
+``` sql
+CREATE TABLE IF NOT EXISTS ServerRecords (
+    ID INTEGER PRIMARY KEY,
+    Name TEXT NOT NULL,
+    Value INTEGER NOT NULL,
+    Unit TEXT
+);
+```
+
+SQLite generates the `ID` value automatically when a row is inserted
+without an explicit ID. The initial insertion operation uses a
+parameterized statement:
+
+``` sql
+INSERT INTO ServerRecords (Name, Value, Unit)
+VALUES (?, ?, ?);
+```
+
+Measurement values are passed to UDAL as parameter data rather than
+being concatenated into the SQL statement. The current implementation
+uses `DB Execute Non-Query.vi` from UDAL to execute the insertion.
+
+The database is stored during development at `Data/Data.sqlite` in the
+architecture project directory. The database file is runtime data and is
+not part of the UDAL source library.
+
+### UDAL dependency
+
+The Client uses the Universal Database Access Library (UDAL), maintained
+in its own GitHub repository and included in this project as a Git
+submodule under `Shared/Database`.
+
+This keeps the database library independently maintainable while
+allowing the architecture project to pin and update the specific UDAL
+revision it uses. The Client calls UDAL's public database API; database
+implementation details remain within the library.
+
+### Current database scope
+
+The current implementation demonstrates creation of the SQLite table and
+insertion of received measurement records. It is an initial persistence
+path, not yet a complete data-management or production data-preservation
+system. Query workflows, richer measurement metadata and relationships,
+batch-oriented persistence, backup/retention policies, and
+data-integrity requirements remain areas for further development and
+verification.
 
 [↑ Back to Table of Contents](#table-of-contents)
 
@@ -250,9 +366,9 @@ connect to each server.
 
 ### Message framing
 
-TCP is a byte stream. The application must implement its own message-framing
-mechanism to identify and reconstruct complete messages using a length-prefixed
-format:
+TCP is a byte stream. The application must implement its own
+message-framing mechanism to identify and reconstruct complete messages
+using a length-prefixed format:
 
 ``` text
 [4-byte payload length][UTF-8 JSON payload]
@@ -323,9 +439,8 @@ Example heartbeat messages:
 
 The common envelope is intended to remain consistent across instrument
 servers. Each server translates its instrument's native response into
-the shared measurement representation. Message-specific fields
-can vary while the common message type and framing convention remain
-consistent.
+the shared measurement representation. Message-specific fields can vary
+while the common message type and framing convention remain consistent.
 
 [↑ Back to Table of Contents](#table-of-contents)
 
@@ -460,8 +575,8 @@ The project currently demonstrates or is being developed around:
 -   Separate server network, instrument communication, and acquisition
     configuration.
 -   Agilent/VISA and Modbus server examples.
--   Modbus and Agilent simulated data acquisition, local graphing, and delivery
-    of simulated data to the client.
+-   Modbus and Agilent simulated data acquisition, local graphing, and
+    delivery of simulated data to the client.
 -   Client configuration for multiple instrument server endpoints.
 -   Asynchronous instrument connection-manager architecture, with
     separate queue resources and communication loops intended for each
@@ -473,6 +588,10 @@ The project currently demonstrates or is being developed around:
 -   Exact-byte reads that account for partial TCP delivery.
 -   Heartbeat-based connection monitoring and connection lifecycle
     coordination.
+-   A dedicated Client Database Loop for SQLite initialization,
+    measurement insertion, and connection shutdown.
+-   Initial measurement persistence through UDAL into a SQLite
+    `ServerRecords` table.
 
 The multi-instrument asynchronous lifecycle, framing/read/write
 integration, reconnection behavior, and coordinated shutdown are still
@@ -481,10 +600,12 @@ represented as having fully verified simultaneous multi-server operation
 until those scenarios have been tested end to end.
 
 This is a proof of concept, not a production-ready enterprise
-data-preservation system. Central database persistence, enterprise
-backup integration, authentication/authorization, audit trails, formal
-validation, and regulated-record controls are not represented as
-completed capabilities.
+data-preservation system. The current SQLite implementation provides an
+initial measurement-persistence path. It is not a production-ready
+data-preservation system. Enterprise backup integration,
+authentication/authorization, audit trails, formal validation, retention
+policies, and regulated-record controls are not represented as completed
+capabilities.
 
 [↑ Back to Table of Contents](#table-of-contents)
 
@@ -496,8 +617,10 @@ completed capabilities.
 2.  **Additional interfaces:** assess and implement VISA, RS-232/RS-485,
     GPIB, USB, Ethernet, or serial-to-Ethernet gateways where supported
     by the instrument.
-3.  **Centralized persistence:** add client-side storage for measurement
-    records and associated metadata.
+3.  **Expanded centralized persistence:** extend the initial SQLite
+    measurement-persistence implementation with richer measurement
+    metadata, query/retrieval workflows, batch insertion, and
+    appropriate data relationships.
 4.  **Data preservation:** transfer original instrument-generated files
     where available, preserve source timestamps and metadata, and
     deliver files to approved centralized storage.
@@ -546,8 +669,10 @@ organizations.
 Proof of concept / active development.
 
 The project now includes Agilent and Modbus server examples, server
-configuration loading, Modbus and Agilent simulated acquisition, and development of
-a configuration-driven multi-instrument client architecture. 
+configuration loading, Modbus and Agilent simulated acquisition,
+development of a configuration-driven multi-instrument client
+architecture, and an initial SQLite persistence path in the Client using
+a dedicated Database Loop and the UDAL library.
 
 This repository is an engineering demonstration of a client/server
 architecture and communication approach. Hardware-specific capabilities,
